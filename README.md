@@ -1,6 +1,6 @@
 # dsh-session-delete
 
-A [DeepSeek Harness](https://github.com/deepseek-ai) (DSH) plugin that deletes one historical conversation and cleans up its record in the Workspace at the same time.
+A DeepSeek Harness (DSH) plugin that deletes one historical conversation and cleans up its record in the Workspace at the same time.
 
 Unlike **Archive**, which only hides a session, this plugin removes the session log directory, detaches the session from every Workspace, and clears its archive/pin state. It is irreversible.
 
@@ -23,7 +23,7 @@ Unlike **Archive**, which only hides a session, this plugin removes the session 
 
 1. Download or clone this repository.
 2. In DSH, open **Plugins → Add plugin** and select the repository folder.
-3. Alternatively, install it from a terminal:
+3. For a CLI-managed profile (not the Desktop app), install it from a terminal:
 
    ```
    dsh plugin install <path-to-this-folder>
