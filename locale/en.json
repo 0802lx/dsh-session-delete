@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Delete conversations",
+    "description": "Adds Delete conversation to the session list menu and hover actions. It removes the conversation log and cleans up its record in the workspace.",
+    "detail": "docs/DETAIL.md"
+  }
+}
