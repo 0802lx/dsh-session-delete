@@ -1,6 +1,6 @@
 {
   "name": "@local/session-delete",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Delete one historical conversation and clean its workspace record.",

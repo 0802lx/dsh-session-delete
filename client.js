@@ -18,7 +18,7 @@ window.__ModuleLoader__.load({
         action: '删除对话',
         title: '删除对话',
         body: name => `确定要删除「${name}」吗？`,
-        warn: '对话正文和它在工作区中的记录都会被删除，且无法恢复。',
+        warn: '对话正文、工作区记录和后台缓存都会被删除，且无法恢复；如果它还开着或正在运行，会先被强制结束。',
         cancel: '取消',
         confirm: '删除',
         close: '关闭',
@@ -33,7 +33,7 @@ window.__ModuleLoader__.load({
         action: 'Delete conversation',
         title: 'Delete conversation',
         body: name => `Delete "${name}"?`,
-        warn: 'The conversation and its record in the workspace will be removed. This cannot be undone.',
+        warn: 'The conversation, its workspace record, and its cache will be removed; a running one is force-stopped first. This cannot be undone.',
         cancel: 'Cancel',
         confirm: 'Delete',
         close: 'Close',
@@ -85,7 +85,7 @@ window.__ModuleLoader__.load({
 
     /** Run the Host command and refresh the durable list. */
     async function performDelete(ctx, targetId, carrierId, t) {
-      const commands = ctx.get('remote')?.commands
+      const commands = ctx.remote.commands
       if (commands === undefined) throw new Error(t.noRemote)
       const result = await commands.execute(carrierId, `/delete-conversation ${targetId}`, [])
       if (result.ok !== true) throw new Error(result.error?.message ?? t.failed)
@@ -267,7 +267,7 @@ window.__ModuleLoader__.load({
     let componentContext
 
     return {
-      inject: ['slots', 'locale', 'remote', 'sessions'],
+      inject: ['slots', 'locale', 'remote', 'remote.commands', 'sessions'],
       apply(ctx) {
         componentContext = ctx
         ctx.slots.inject('sidebar.workspaces.session.row.action', () => ctx.slots.register(

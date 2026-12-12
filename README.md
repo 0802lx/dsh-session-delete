@@ -10,8 +10,13 @@ Unlike **Archive**, which only hides a session, this plugin removes the session 
 - **Slash command**: `/delete-conversation <session id or title fragment>`.
 - Cleans up:
   - `sessions/<project>/<session id>/` storage;
+  - the per-session projection cache (`storages/session_projcache/sessions/<id>.*`);
   - the Workspace `sessionIds` accounting entry;
   - archive and pin membership.
+- **Force stop**: a conversation that is still open in a window or whose agent is
+  running is archived with `stopActivity` (blocks further steps, asks the
+  providers to stop its work), its live agent is cancelled, and the deletion
+  waits up to 5 s for the open turn to close before removing the records.
 - Refreshes the Session list immediately after deletion.
 
 ## Requirements
@@ -49,7 +54,8 @@ A unique title fragment works; multiple matches return the candidate list.
 ## Limitations
 
 - The conversation currently in use cannot delete itself: switch to another conversation first. Deletion needs one open conversation as its entry point.
-- Sessions that are open or running, and subagent sessions, are refused.
+- A live conversation is force-stopped, but its row in a window that still displays it disappears only when that window closes; nothing is written back to disk afterwards.
+- Subagent sessions are refused.
 - Image/file attachment objects are not deleted (content-addressed storage may be shared with other messages).
 - There is no recycle bin: deletion is permanent.
 - The deletion is recorded as a `/delete-conversation` command lifecycle in the conversation that served as the entry point.
@@ -58,7 +64,7 @@ A unique title fragment works; multiple matches return the candidate list.
 
 | File | Role |
 |---|---|
-| `index.js` | Host half: registers the `delete-conversation` command; validates the target, clears archive/pin state, detaches from Workspaces, and removes the session directory. |
+| `index.js` | Host half: registers the `delete-conversation` command; validates the target, force-stops live work, clears archive/pin state, detaches from Workspaces, and removes the session directory plus its projection cache. |
 | `client.js` | Client half: hover button, menu entry, confirmation dialog, then calls the Host command and refreshes the Session list. |
 | `cordis.patch.yml` | Bundle patch that inserts the Host row. |
 | `locale/*.json` | Plugin display metadata. |
